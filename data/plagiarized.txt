@@ -1,0 +1,5 @@
+Plagiarism detection tools compare content against existing documents to find copied and paraphrased sections.
+Machine learning systems improve by learning from examples and adjusting their parameters over time.
+Transformers and sentence embeddings capture the meaning of text, not just exact word matches.
+Preprocessing removes noise from text and converts it into a format that is easier for algorithms to analyze.
+Evaluation metrics like precision, recall, and F1-score show how well the model detects plagiarism.

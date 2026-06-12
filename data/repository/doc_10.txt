@@ -1,0 +1,1 @@
+Feature engineering transforms raw text into structured numerical features suitable for machine learning algorithms.

@@ -1,0 +1,1 @@
+Cosine similarity and word overlap are common metrics used to measure textual similarity between two sentences.

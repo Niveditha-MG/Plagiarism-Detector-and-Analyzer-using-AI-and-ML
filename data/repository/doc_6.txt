@@ -1,0 +1,1 @@
+A plagiarism detector compares new content against existing documents to identify copied or paraphrased passages.

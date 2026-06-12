@@ -1,0 +1,691 @@
+--- PAGE 17 ---
+                                                            PLAGIARISM  DETECTOR  AND  ANALYZER  USING  AI&ML
+ 
+3.4  Project  Objectives  
+1.  To  collect  and  preprocess  textual  data  by  cleaning,  tokenizing,  and  transforming  it  into  
+structured
+ 
+formats,
+ 
+ensuring
+ 
+the
+ 
+dataset
+ 
+is
+ 
+ready
+ 
+for
+ 
+accurate
+ 
+analysis
+ 
+and
+ 
+training.
+  2.  To  leverage  deep  learning  for  semantic  understanding  and  machine  learning  for  
+classification,
+ 
+enabling
+ 
+the
+ 
+system
+ 
+to
+ 
+detect
+ 
+various
+ 
+forms
+ 
+of
+ 
+plagiarism
+ 
+efficiently
+ 
+in
+ 
+the
+ 
+background.
+  3.  To  provide  users  with  a  detailed  plagiarism  report,  including  the  overall  percentage,  
+highlighted
+ 
+copied
+ 
+content,
+ 
+and
+ 
+source
+ 
+identification
+ 
+from
+ 
+the
+ 
+local
+ 
+database.
+  
+ 
+  
+ 
+ 
+Dept.  of  AI  &  ML,  BIET,  Davanagere                              10  
+--- PAGE 18 ---
+                                                            PLAGIARISM  DETECTOR  AND  ANALYZER  USING  AI&ML
+ 
+Chapter  4  
+ METHODOLOGY  
+ Fig  1.Working  of  the  program  
+4.1  Data  Collection:  
+ 
+The
+ 
+project
+ 
+relies
+ 
+on
+ 
+a
+ 
+curated
+ 
+repository
+ 
+of
+ 
+10
+ 
+text
+ 
+files
+ 
+representing
+ 
+diverse
+ 
+content
+ 
+types,
+ 
+such
+ 
+as
+ 
+research
+ 
+articles,
+ 
+essays,
+ 
+and
+ 
+factual
+ 
+documents.
+ 
+These
+ 
+files
+ 
+were
+ 
+manually
+ 
+selected
+ 
+to
+ 
+simulate
+ 
+real-world
+ 
+plagiarism
+ 
+detection
+ 
+scenarios.
+ 
+Additionally,
+ 
+a
+ 
+"Plagiarized
+ 
+File"
+ 
+was
+ 
+created
+ 
+by
+ 
+intentionally
+ 
+incorporating
+ 
+copied
+ 
+and
+ 
+paraphrased
+ 
+sentences
+ 
+from
+ 
+the
+ 
+repository.To
+ 
+ensure
+ 
+quality
+ 
+and
+ 
+relevance,
+ 
+web
+ 
+scraping
+ 
+was
+ 
+employed
+ 
+to
+ 
+gather
+ 
+supplementary
+ 
+data,
+ 
+such
+ 
+as
+ 
+online
+ 
+articles
+ 
+and
+ 
+public
+ 
+domain
+ 
+texts.
+ 
+The
+ 
+scraped
+ 
+content
+ 
+was
+ 
+preprocessed
+ 
+to
+ 
+remove
+ 
+irrelevant
+ 
+sections,
+ 
+ensuring
+ 
+a
+ 
+clean
+ 
+dataset
+ 
+for
+ 
+training
+ 
+and
+ 
+testing.
+  
+4.2  Data  Preprocessing:  
+Preprocessing  involved  the  following  steps:   1.  Text  Cleaning:  Removed  special  characters,  extra  whitespace,  and  non-alphanumeric  
+symbols.
+ 2.  Tokenization:  Used  the  NLTK  library  to  tokenize  text  into  sentences  and  words.  3.  Stopword  Removal:  Eliminated  common  stopwords  (e.g.,  "and,"  "the")  to  focus  on  
+meaningful
+ 
+words.
+ 
+Dept.  of  AI  &  ML,  BIET,  Davanagere                              11  
+
+--- PAGE 19 ---
+                                                            PLAGIARISM  DETECTOR  AND  ANALYZER  USING  AI&ML
+ 
+4.  Feature  Engineering:  Extracted  key  features,  including:  
+o  Cosine  Similarity:  Quantifies  similarity  between  two  text  embeddings.  o  Length  Difference:  Measures  the  word  count  difference  between  sentences.  o  Word  Overlap:  Calculates  the  percentage  of  common  words  between  sentences.  These  steps  ensured  that  the  dataset  was  clean  and  ready  for  training  the  machine  learning  model.   
+4.3  Model  Selection:  
+ 
+The
+ 
+chosen
+ 
+models
+ 
+include:
+ 1.  Sentence-BERT:  A  deep  learning  model  for  semantic  similarity.  It  generates  contextual  
+embeddings,
+ 
+capturing
+ 
+sentence
+ 
+meaning.
+ 2.  Logistic  Regression:  A  lightweight  and  interpretable  classifier.  It  was  selected  for  its  
+efficiency
+ 
+in
+ 
+binary
+ 
+classification
+ 
+tasks,
+ 
+distinguishing
+ 
+plagiarized
+ 
+and
+ 
+non-plagiarized
+ 
+content.
+  This  combination  ensures  high  accuracy  in  detecting  both  exact  matches  and  paraphrased  
+content.
+ 
+Sentence-BERT
+ 
+handles
+ 
+the
+ 
+semantic
+ 
+understanding,
+ 
+while
+ 
+Logistic
+ 
+Regression
+ 
+efficiently
+ 
+classifies
+ 
+the
+ 
+extracted
+ 
+features.
+  
+4.4.  Model  Training  and  Evaluation:  
+ 
+The
+ 
+training
+ 
+process
+ 
+involved:
+  1.  Balanced  Dataset  Creation:  Ensured  equal  representation  of  plagiarized  and  
+non-plagiarized
+ 
+examples
+ 
+in
+ 
+the
+ 
+training
+ 
+data.
+ 2.  Hyperparameter  Tuning:  Used  grid  search  to  optimize  parameters  like  learning  rate  and  
+regularization
+ 
+strength.
+ 3.  Cross-Validation:  Performed  5-fold  cross-validation  to  evaluate  model  robustness.  4.  Evaluation  Metrics:  o  Accuracy:  Measures  overall  correctness  of  predictions.  
+Dept.  of  AI  &  ML,  BIET,  Davanagere                              12  
+--- PAGE 20 ---
+                                                            PLAGIARISM  DETECTOR  AND  ANALYZER  USING  AI&ML
+ 
+o  Precision:  Assesses  the  proportion  of  correctly  identified  plagiarized  cases.  o  Recall:  Evaluates  the  model’s  ability  to  detect  all  plagiarized  instances.  o  F1-Score:  Balances  precision  and  recall  for  a  comprehensive  evaluation.  These  techniques  ensured  the  model’s  reliability  and  effectiveness  in  diverse  scenarios.           
+ 
+              
+Dept.  of  AI  &  ML,  BIET,  Davanagere                              13  
+--- PAGE 21 ---
+                                                            PLAGIARISM  DETECTOR  AND  ANALYZER  USING  AI&ML
+ 
+Chapter  5  
+SOFTWARE  REQUIREMENTS  AND  SPECIFICATIONS   
+5.1  Software  Requirements  
+1.  Programming  Languages :  ○  Python :  Python  is  the  primary  language  for  implementing  machine  learning  
+models
+ 
+and
+ 
+natural
+ 
+language
+ 
+processing
+ 
+(NLP)
+ 
+due
+ 
+to
+ 
+its
+ 
+extensive
+ 
+libraries
+ 
+and
+ 
+support
+ 
+for
+ 
+AI
+ 
+development.
+ 
+ 2.  Machine  Learning  Libraries/Frameworks :  ○  TensorFlow  or  PyTorch :  Both  frameworks  are  widely  used  for  building  and  
+training
+ 
+deep
+ 
+learning
+ 
+models,
+ 
+including
+ 
+NLP
+ 
+models
+ 
+like
+ 
+BERT
+ 
+or
+ 
+Word2Vec.
+ ○  Scikit-learn :  For  implementing  traditional  machine  learning  algorithms  such  as  
+Support
+ 
+Vector
+ 
+Machines
+ 
+(SVM)
+ 
+and
+ 
+other
+ 
+classification
+ 
+models.
+ ○  Keras :  A  high-level  API  for  creating  deep  learning  models  quickly  and  
+efficiently.
+ ○  NLTK  (Natural  Language  Toolkit) :  For  NLP  tasks  such  as  tokenization,  
+part-of-speech
+ 
+tagging,
+ 
+and
+ 
+parsing.
+ 
+ 3.  Development  Environment :  ○  VS  Code :  As  a  code  editor  and  integrated  development  environment  (IDE)  for  
+Python
+ 
+and
+ 
+machine
+ 
+learning
+ 
+development.
+ ○  Git  and  GitHub :  For  version  control,  collaboration,  and  code  repository  
+management.
+ 
+ 
+5.2  Hardware  Requirements  
+1.  Computing  Power :  ○  High-performance  CPU  or  GPU :  A  robust  CPU  (Intel  Core  i5  or  higher)  or  
+GPU
+ 
+is
+ 
+essential
+ 
+for
+ 
+training
+ 
+machine
+ 
+learning
+ 
+models,
+ 
+particularly
+ 
+deep
+ 
+learning
+ 
+models,
+ 
+which
+ 
+require
+ 
+significant
+ 
+computational
+ 
+power.
+ 
+ 
+Dept.  of  AI  &  ML,  BIET,  Davanagere                              14  
+--- PAGE 22 ---
+                                                            PLAGIARISM  DETECTOR  AND  ANALYZER  USING  AI&ML
+ 
+2.  Storage :  ○  Large  Storage  Capacity :  For  storing  datasets,  trained  models,  and  results.  An  
+SSD
+ 
+(500GB
+ 
+or
+ 
+higher)
+ 
+is
+ 
+recommended
+ 
+for
+ 
+faster
+ 
+read/write
+ 
+operations
+ 
+during
+ 
+model
+ 
+training.
+ ○  External  Hard  Drive/Cloud  Storage :  For  backing  up  large  datasets  and  ensuring  
+the
+ 
+integrity
+ 
+of
+ 
+the
+ 
+project’s
+ 
+progress.
+ 3.  RAM :  ○  At  least  16GB  RAM :  Required  for  handling  large  datasets  and  enabling  smooth  
+model
+ 
+training
+ 
+and
+ 
+testing,
+ 
+especially
+ 
+for
+ 
+NLP
+ 
+tasks.
+ 
+ 
+ 
+    
+ 
+          
+Dept.  of  AI  &  ML,  BIET,  Davanagere                              15  
+--- PAGE 23 ---
+                                                            PLAGIARISM  DETECTOR  AND  ANALYZER  USING  AI&ML
+ 
+Chapter  6  
+IMPLEMENTATION  
+Programming  Language  and  Tools:  
+The
+ 
+project
+ 
+was
+ 
+implemented
+ 
+in
+ 
+Python
+ 
+using
+ 
+libraries
+ 
+such
+ 
+as
+ 
+NLTK,
+ 
+scikit-learn,
+ 
+and
+ 
+SentenceTransformers.
+ 
+VS
+ 
+Code
+ 
+was
+ 
+used
+ 
+for
+ 
+model
+ 
+training
+ 
+and
+ 
+experimentation.
+  Code  Structure:  
+The
+ 
+project
+ 
+codebase
+ 
+was
+ 
+organized
+ 
+into
+ 
+modular
+ 
+components
+ 
+to
+ 
+ensure
+ 
+clarity
+ 
+and
+ 
+reusability.
+ 
+Key
+ 
+modules
+ 
+included:
+ ●  Utility  Functions:  Encapsulated  file  I/O,  dataset  balancing,  and  preprocessing  steps.  ●  Data  Preprocessing  Module:  Responsible  for  text  cleaning,  tokenization,  and  feature  
+extraction.
+ ●  Machine  Learning  Module:  Included  Logistic  Regression  training  and  evaluation.  ●  Deep  Learning  Module:  Handled  Sentence-BERT  embeddings  for  semantic  similarity.   Pseudo  Code  for  Plagiarism  Detection  Loop:   Algorithm:  Plagiarism_Detection  
+Input :  
+●  plagiarized_embeddings:  List  of  sentence  embeddings  for  plagiarized  content.  ●  repository_embeddings :  Dictionary  containing  embeddings  for  repository  files.  ●  plagiarized_sentences:  List  of  original  plagiarized  sentences.  ●  repository_sentences:  Dictionary  of  sentences  from  repository  files.  
+Output :  
+●  results:  A  list  of  detected  plagiarism  instances.  ●  training_dataset:  Features  for  ML  training.  
+ 
+ 
+Dept.  of  AI  &  ML,  BIET,  Davanagere                              16  
+--- PAGE 24 ---
+                                                            PLAGIARISM  DETECTOR  AND  ANALYZER  USING  AI&ML
+ 
+Method:  
+(1) Set  SIMILARITY_THRESHOLD  to  0.7.  (2) Initialize  an  empty  list  results.   (3) For  each  p_embedding  and  p_sentence  in  plagiarized_embeddings  and  plagiarized_sentences  
+respectively:
+ Strip  whitespace  from  p_sentence.  If  p_sentence  is  empty:  Continue  to  next  iteration.  Set  matched  to  False.  (4) For  each  file  file_name  and  embeddings  r_embedding  in  repository_embeddings:  (5) For  each  sentence  r_sentence  in  repository  file:  Calculate  similarity  using  cosine  similarity  between  p_embedding  and  r_embedding.  (6)  Set  label  to  1  if  similarity  >  SIMILARITY_THRESHOLD,  otherwise  0.  (7)  Construct  feature_vector  containing:  Plagiarized  sentence  and  original  sentence.  Cosine  similarity  score.  Length  difference  and  word  overlap.  Label.  Append  feature_vector  to  training_dataset.  (6) If  label  ==  1:  Add  to  results  the  plagiarized  sentence,  source  file,  and  similarity  score.  (7)   Set  matched  to  True.  (8)  Break  from  the  loop.  (9) Return  results  and  training_dataset    Pseudo  Code  for  Deep  Learning  Implementation:  
+Algorithm:  Train_Model  
+Input :  
+●  Path  to  training_data.json.  
+Output :  
+●  Trained  machine  learning  model.  
+Method :  
+(1) Prepare  training  data  by  extracting  features  and  labels  from  training_data.json.  (2) Call  train_ml_model(features,  labels)  to:  Split  data  into  training  and  test  sets.  Train  the  ML  model  (e.g.,  Logistic  Regression).  
+Dept.  of  AI  &  ML,  BIET,  Davanagere                              17  
